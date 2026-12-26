@@ -1,6 +1,5 @@
 name: Suggest an improvement
 description: Something you'd like the program to do
-title: ""
 labels: ["enhancement"]
 body:
   - type: markdown

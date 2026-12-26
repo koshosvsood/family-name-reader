@@ -1,0 +1,7 @@
+// Checks the report forms against GitHub's rules and against what the program sends. node tools/check-forms.mjs
+import fs from 'node:fs'; import { execFileSync } from 'node:child_process';
+const dir = '.github/ISSUE_TEMPLATE/', src = fs.readFileSync('src/main.cjs', 'utf8'), bad = [];
+const J = f => JSON.parse(execFileSync('python3', ['-c', 'import yaml,json,sys;print(json.dumps(yaml.safe_load(open(sys.argv[1]))))', dir + f]));
+const blank = (v, at, f) => { if (typeof v === 'string' && !v.trim()) bad.push(`${f}: ${at} is empty`); else if (v && typeof v === 'object') for (const [k, x] of Object.entries(v)) blank(x, `${at}.${k}`, f); };
+for (const f of fs.readdirSync(dir).filter(f => f !== 'config.yml')) { const d = J(f); blank(d, 'form', f); for (const k of Object.keys(d)) if (!['name', 'description', 'title', 'labels', 'body', 'assignees', 'projects', 'type'].includes(k)) bad.push(`${f}: ${k} is not allowed`); for (const k of ['name', 'description', 'body']) if (!d[k]) bad.push(`${f}: ${k} is missing`); const ids = d.body.map(b => b.id).filter(Boolean), labels = d.body.map(b => b.attributes.label).filter(Boolean); if (new Set(ids).size < ids.length || new Set(labels).size < labels.length) bad.push(`${f}: repeated id or label`); for (const i of ['what', 'steps', 'version']) if (!ids.includes(i)) bad.push(`${f}: no "${i}" field`); if (!src.includes(`'${f}'`)) bad.push(`${f}: the program never opens it`); }
+console.log(bad.join('\n') || 'Report forms are fine.'); process.exit(bad.length ? 1 : 0);

@@ -24,6 +24,7 @@ jobs:
           if gh release view "$tag" >/dev/null 2>&1; then echo "::error::$tag is already published"; exit 1; fi
           echo "TAG=$tag" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts
+      - run: node tools/check-forms.mjs
       - run: node tools/build.mjs
       - name: Publish
         env:
