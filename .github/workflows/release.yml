@@ -1,10 +1,11 @@
-# Pushing a tag such as v2.0.0 publishes a stable release. v2.1.0-beta.1 publishes a beta.
+# Builds the program and publishes a release for the version in package.json.
+# Start it from the Actions tab: Release > Run workflow. A version with -beta is published as a beta.
 name: Release
 on:
-  push:
-    tags: ['v*']
+  workflow_dispatch:
 permissions:
   contents: write
+concurrency: release
 jobs:
   build:
     runs-on: ubuntu-latest
@@ -14,14 +15,19 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
-      - name: Check that the tag matches the version
-        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - name: Check the version and its notes
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          tag="v$(node -p "require('./package.json').version")"
+          [ -f "notes/$tag.md" ] || { echo "::error::notes/$tag.md is missing"; exit 1; }
+          if gh release view "$tag" >/dev/null 2>&1; then echo "::error::$tag is already published"; exit 1; fi
+          echo "TAG=$tag" >> "$GITHUB_ENV"
       - run: npm ci --ignore-scripts
       - run: node tools/build.mjs
       - name: Publish
         env:
           GH_TOKEN: ${{ github.token }}
         run: |
-          notes="notes/$GITHUB_REF_NAME.md"; [ -f "$notes" ] || { echo "Write $notes first"; exit 1; }
-          case "$GITHUB_REF_NAME" in *-beta*) kind="--prerelease" ;; *) kind="--latest" ;; esac
-          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/update.json --title "Family Name Reader ${GITHUB_REF_NAME#v}" --notes-file "$notes" $kind
+          case "$TAG" in *-beta*) kind="--prerelease" ;; *) kind="--latest" ;; esac
+          gh release create "$TAG" dist/*.zip dist/update.json --target "$GITHUB_SHA" --title "Family Name Reader ${TAG#v}" --notes-file "notes/$TAG.md" $kind

@@ -44,7 +44,7 @@ npm ci --ignore-scripts
 node tools/build.mjs
 ```
 
-The voices and Electron are downloaded and checked against the checksums in `tools/parts.json`. Pushing a tag that matches the version in `package.json` publishes a release. A tag containing `-beta` publishes a beta.
+The voices and Electron are downloaded and checked against the checksums in `tools/parts.json`. To publish, set the version in `package.json`, add `notes/v<version>.md`, then open **Actions > Release > Run workflow**. A version containing `-beta` is published as a beta.
 
 ## Credits
 
