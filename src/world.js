@@ -1,0 +1,23 @@
+// Countries, with the languages and adjectives that point to them, for reading place words in name histories.
+const T = `250 France|French|Old French|Occitan|Breton|Norman|Gascon;056 Belgium|Belgian|Walloon|Flemish;756 Switzerland|Swiss;442 Luxembourg|Luxembourgish;528 Netherlands|Dutch|Frisian;276 Germany|German|Low German|Middle High German;040 Austria|Austrian;826 England|English|Scotland|Scottish|Wales|Welsh|Britain|British|Cornish|Middle English|United Kingdom;372 Ireland|Irish;724 Spain|Spanish|Catalan|Galician|Basque|Castilian|Asturian|Catalonia|Galicia;620 Portugal|Portuguese;380 Italy|Italian|Sicilian|Venetian|Sicily|Veneto|Lombard;616 Poland|Polish;203 Czechia|Czech Republic|Czech|Bohemia;703 Slovakia|Slovak;348 Hungary|Hungarian;642 Romania|Romanian;100 Bulgaria|Bulgarian;688 Serbia|Serbian|Serbo-Croatian;191 Croatia|Croatian;705 Slovenia|Slovene|Slovenian;070 Bosnia and Herzegovina|Bosnian;807 North Macedonia|Macedonian;008 Albania|Albanian;300 Greece|Greek|Ancient Greek;792 Turkey|Turkish|Ottoman;643 Russia|Russian;804 Ukraine|Ukrainian;112 Belarus|Belarusian;440 Lithuania|Lithuanian;428 Latvia|Latvian;233 Estonia|Estonian;246 Finland|Finnish;752 Sweden|Swedish;578 Norway|Norwegian;208 Denmark|Danish;352 Iceland|Icelandic;376 Israel|Hebrew|Jewish|Yiddish|Judea;422 Lebanon|Lebanese;760 Syria|Syrian|Syriac|Aramaic;368 Iraq|Iraqi|Akkadian;364 Iran|Persian|Iranian;682 Saudi Arabia|Arabic;818 Egypt|Egyptian|Coptic;504 Morocco|Moroccan;012 Algeria|Algerian;788 Tunisia|Tunisian;051 Armenia|Armenian;268 Georgia (country)|Georgian;356 India|Indian|Hindi|Sanskrit|Punjabi|Tamil|Bengali;586 Pakistan|Pakistani|Urdu;156 China|Chinese|Mandarin|Cantonese;392 Japan|Japanese;410 South Korea|Korean;704 Vietnam|Vietnamese;608 Philippines|Filipino|Tagalog|Cebuano;360 Indonesia|Indonesian|Javanese;710 South Africa|South African|Afrikaans|Xhosa|Zulu;566 Nigeria|Nigerian|Yoruba|Igbo|Hausa;288 Ghana|Ghanaian;231 Ethiopia|Ethiopian|Amharic;404 Kenya|Kenyan|Swahili;124 Canada|Canadian|Quebec|Québec|Acadian;840 United States|American|Louisiana|Cajun;484 Mexico|Mexican;076 Brazil|Brazilian;032 Argentina|Argentine;152 Chile|Chilean;170 Colombia|Colombian;332 Haiti|Haitian|Haitian Creole;036 Australia|Australian;554 New Zealand|Maori|Māori`;
+export const COUNTRIES = T.split(';').map(l => { const iso = l.slice(0, 3), names = l.slice(4).split('|'); return { iso, name: names[0], names }; });
+const FLAT = COUNTRIES.flatMap(c => c.names.map(n => ({ c, n }))).sort((a, b) => b.n.length - a.n.length);
+export function detectCountries(text) {
+  let s = ' ' + (text || '') + ' '; const out = new Map();
+  for (const { c, n } of FLAT) { const re = new RegExp(`(?<![\\p{L}-])${n.replace(/[()]/g, '\\$&')}(?![\\p{L}])`, 'gu'); if (re.test(s)) { s = s.replace(re, ' '); out.set(c.iso, c); } }
+  return [...out.values()];
+}
+// Read every language on an English Wiktionary page, keeping only senses that are names.
+export function readNames(d) {
+  const doc = new DOMParser().parseFromString(d.html, 'text/html'); doc.querySelectorAll('style,script,sup.reference,.mw-editsection,table,figure,.usage-label-sense,.nyms,.HQToggle').forEach(n => n.remove());
+  const H = [...doc.querySelectorAll('h2,h3,h4,h5')], out = []; let lang = '', ety = '';
+  const body = h => { const o = []; let n = (h.closest('.mw-heading') || h).nextElementSibling; while (n && !/^H[2-6]$/.test(n.tagName) && !n.classList.contains('mw-heading')) { o.push(n); n = n.nextElementSibling; } return o; };
+  const clean = t => t.replace(/\s+/g, ' ').trim();
+  for (const h of H) { const t = clean(h.textContent); if (h.tagName === 'H2') { lang = t; ety = ''; continue; }
+    if (/^Etymology/.test(t)) { const e = clean(body(h).filter(n => /^(P|DL|UL)$/.test(n.tagName)).map(n => n.textContent).join(' ')); ety = /missing or incomplete|scriptorium/i.test(e) ? '' : e; continue; }
+    if (!/^(Proper noun|Name|Surname|Given name)/.test(t)) continue;
+    const defs = body(h).filter(n => n.tagName === 'OL').flatMap(o => [...o.children]).map(li => { const c = li.cloneNode(true); c.querySelectorAll('ul,dl,ol').forEach(x => x.remove()); return clean(c.textContent); }).filter(Boolean);
+    const isName = x => /\b(surname|given name|family name|first name|equivalent to English [A-Z]|patronymic|matronymic)\b/i.test(x), n = defs.filter(isName), p = defs.filter(x => !isName(x) && /\b(city|town|village|municipality|commune|district|river|settlement|county|parish|island|place name)\b/i.test(x));
+    if (n.length) out.push({ lang, kind: 'name', def: n.slice(0, 2).join(' '), ety: ety.slice(0, 380), url: d.url }); if (p.length) out.push({ lang, kind: 'place', def: p[0].slice(0, 200), url: d.url }); }
+  return out.slice(0, 14);
+}

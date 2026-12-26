@@ -1,0 +1,26 @@
+name: Report a problem
+description: Something didn't work or looked wrong
+title: ""
+labels: ["bug"]
+body:
+  - type: markdown
+    attributes:
+      value: "Anyone can read this report. Please leave out ID numbers, reservation numbers and details about living people, and cover them in any picture you attach."
+  - type: textarea
+    id: what
+    attributes:
+      label: "What went wrong?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "What were you doing when it happened?"
+      description: List the steps if you can. A picture helps, with ID numbers covered.
+  - type: input
+    id: version
+    attributes:
+      label: Program version
+      description: Shown in the program under Settings, Updates.
+    validations:
+      required: true

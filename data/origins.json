@@ -1,0 +1,524 @@
+{
+ "jacques": {
+  "meaning": [
+   {
+    "text": "French form of the biblical name Jacob. It came through Latin Iacobus and Greek Iakobos from Hebrew. French sources explain the Hebrew name as “one who supplants, who takes another’s place.” James is the English counterpart.",
+    "level": "documented",
+    "src": [
+     0,
+     1
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Hebrew name, ancient Israel and Judah",
+    "lon": 35.2,
+    "lat": 31.8,
+    "level": "documented",
+    "wide": true,
+    "src": [
+     1
+    ]
+   }
+  ],
+  "note": "Used all over France for centuries, so it does not point to one French town.",
+  "sources": [
+   {
+    "t": "Geneanet: Jacques",
+    "u": "https://www.geneanet.org/prenom/Jacques"
+   },
+   {
+    "t": "Wikipedia: Jacques",
+    "u": "https://en.wikipedia.org/wiki/Jacques"
+   }
+  ]
+ },
+ "marie": {
+  "meaning": [
+   {
+    "text": "French form of Mary, from Hebrew Miryam (Myriam). The original meaning is debated; Geneanet gives “who raises up.”",
+    "level": "documented",
+    "src": [
+     0
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Hebrew name, ancient Israel and Judah",
+    "lon": 35.2,
+    "lat": 31.8,
+    "level": "documented",
+    "wide": true,
+    "src": [
+     0
+    ]
+   }
+  ],
+  "note": "Used all over France for centuries, so it does not point to one French town.",
+  "sources": [
+   {
+    "t": "Geneanet: Marie",
+    "u": "https://www.geneanet.org/prenom/Marie"
+   }
+  ]
+ },
+ "anne": {
+  "meaning": [
+   {
+    "text": "From Hebrew Hannah, “grace.” Christian tradition gives this name to the mother of the Virgin Mary, which kept it among France’s most common names until about 1850. It is often paired with Marie.",
+    "level": "documented",
+    "src": [
+     0,
+     1
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Hebrew name, ancient Israel and Judah",
+    "lon": 35.2,
+    "lat": 31.8,
+    "level": "documented",
+    "wide": true,
+    "src": [
+     1
+    ]
+   }
+  ],
+  "note": "Used all over France for centuries, so it does not point to one French town.",
+  "sources": [
+   {
+    "t": "Geneanet: Ann / Anne",
+    "u": "https://www.geneanet.org/prenom/Ann"
+   },
+   {
+    "t": "Wiktionnaire: Hebrew first names",
+    "u": "https://fr.wiktionary.org/wiki/Annexe:Pr%C3%A9noms_h%C3%A9bra%C3%AFques"
+   }
+  ]
+ },
+ "sanson": {
+  "meaning": [
+   {
+    "text": "A form of Samson, the biblical name from Hebrew, usually linked to the word for “sun.” In northwest France it was also the name of Saint Samson of Dol, a Welsh bishop whose monastery grew into the town of Dol in Brittany.",
+    "level": "likely",
+    "src": [
+     0,
+     1,
+     2
+    ]
+   },
+   {
+    "text": "In the southwest, it can instead come from Sans, an old Gascon baptismal name from Latin sanctus, “saint.”",
+    "level": "uncertain",
+    "src": [
+     0
+    ]
+   },
+   {
+    "text": "Outside France, Geneanet lists Sanson as an Italian surname from Veneto, a variant of Sansone. Samson and Sampson are the related English, Dutch and German forms.",
+    "level": "likely",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Dol-de-Bretagne, center of Saint Samson’s following",
+    "lon": -1.75,
+    "lat": 48.55,
+    "level": "likely",
+    "src": [
+     1
+    ]
+   },
+   {
+    "label": "Normandy, several places named Saint-Samson",
+    "deps": [
+     "14",
+     "50",
+     "27",
+     "76"
+    ],
+    "level": "likely",
+    "src": [
+     2,
+     3
+    ]
+   },
+   {
+    "label": "Gascony (southwest)",
+    "deps": [
+     "32",
+     "40",
+     "65"
+    ],
+    "level": "uncertain",
+    "src": [
+     0
+    ]
+   },
+   {
+    "label": "Italy (Veneto): variant of Sansone",
+    "iso": [
+     "380"
+    ],
+    "level": "likely",
+    "src": [
+     4
+    ]
+   }
+  ],
+  "note": "On a card, Sanson between a first name and a last name may be a second given name or an older family name. The original record should show which.",
+  "sources": [
+   {
+    "t": "Filae: Sanson",
+    "u": "https://www.filae.com/nom-de-famille/SANSON.html"
+   },
+   {
+    "t": "Geneanet: Samson (first name)",
+    "u": "https://www.geneanet.org/prenom/Samson"
+   },
+   {
+    "t": "Geneanet: Samson (surname)",
+    "u": "https://en.geneanet.org/surnames/Samson"
+   },
+   {
+    "t": "Wikipedia: Saint-Samson places",
+    "u": "https://en.wikipedia.org/wiki/Saint-Samson"
+   },
+   {
+    "t": "Geneanet: Samson and related surnames (Spanish edition)",
+    "u": "https://es.geneanet.org/apellidos/Samson"
+   }
+  ]
+ },
+ "maisnier": {
+  "meaning": [
+   {
+    "text": "Possibly from Old French maisnier or mesnier, tied to Latin mansionarius, someone in charge of a house or a church building. The word is recorded in medieval dictionaries; its link to this family name is not proven.",
+    "level": "uncertain",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "Filae has explained the close variant Mesnier as a form of Menier, from the Germanic personal name Maginhari (“strength” + “army”).",
+    "level": "uncertain",
+    "src": [
+     2,
+     3
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Normandy: Eure and Calvados",
+    "deps": [
+     "27",
+     "14"
+    ],
+    "level": "likely",
+    "src": [
+     0
+    ]
+   }
+  ],
+  "counts": {
+   "27": 12,
+   "14": 11,
+   "75": 3,
+   "29": 1,
+   "56": 1
+  },
+  "countLabel": "Maisnier births listed by department (Filae)",
+  "countSrc": 0,
+  "note": "This is a rare spelling. Also search Mesnier, Mesnyer, Meisnier, Menier and Ménier. Birth counts show where families lived in recent records, not where the name began.",
+  "variants": [
+   "Mesnier",
+   "Meisnier",
+   "Menier"
+  ],
+  "sources": [
+   {
+    "t": "Filae: Maisnier",
+    "u": "https://www.filae.com/nom-de-famille/MAISNIER.html"
+   },
+   {
+    "t": "Anglo-Norman Dictionary: mesner",
+    "u": "https://anglo-norman.net/entry/mesner_1"
+   },
+   {
+    "t": "Filae: Mesnier",
+    "u": "https://www.filae.com/nom-de-famille/MESNIER.html"
+   },
+   {
+    "t": "Filae: Menier",
+    "u": "https://www.filae.com/nom-de-famille/MENIER.html"
+   },
+   {
+    "t": "Geneanet: Maisnier",
+    "u": "https://www.geneanet.org/nom-de-famille/MAISNIER"
+   }
+  ]
+ },
+ "guillard": {
+  "meaning": [
+   {
+    "text": "From the old Germanic personal name Willihard: wil, “will,” plus hard, “hard, strong.”",
+    "level": "likely",
+    "src": [
+     0
+    ]
+   },
+   {
+    "text": "Filae also gives Low Latin guilla, “skittle” or “pin,” and warns that many names starting with Gui- are hard to trace.",
+    "level": "uncertain",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Loire-Atlantique, Ille-et-Vilaine and Morbihan",
+    "deps": [
+     "44",
+     "35",
+     "56"
+    ],
+    "level": "likely",
+    "src": [
+     1
+    ]
+   },
+   {
+    "label": "Paris and Rhône (Lyon)",
+    "deps": [
+     "75",
+     "69"
+    ],
+    "level": "uncertain",
+    "src": [
+     1
+    ]
+   }
+  ],
+  "counts": {
+   "44": 1421,
+   "35": 1133,
+   "56": 701,
+   "75": 613,
+   "69": 580
+  },
+  "countLabel": "Guillard births, top five departments (Filae)",
+  "countSrc": 1,
+  "note": "The name grew from a personal name, so it probably started in several places. Birth counts show where families lived in recent records, not where the name began.",
+  "variants": [
+   "Guilard",
+   "Guillart"
+  ],
+  "sources": [
+   {
+    "t": "Geneanet: Guillard",
+    "u": "https://en.geneanet.org/surnames/GUILLARD"
+   },
+   {
+    "t": "Filae: Guillard",
+    "u": "https://www.filae.com/nom-de-famille/GUILLARD.html"
+   }
+  ]
+ },
+ "marques": {
+  "meaning": [
+   {
+    "text": "Portuguese: “son of Marcos,” from the Roman name Marcus.",
+    "level": "documented",
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "text": "Catalan, Spanish and southern French (Marquès, Marqués): a nickname or job name from the word for “marquis.” In Spanish it can also be a form of Márquez.",
+    "level": "likely",
+    "src": [
+     0
+    ]
+   },
+   {
+    "text": "English: now and then a variant of Marquis.",
+    "level": "uncertain",
+    "src": [
+     0
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Portugal",
+    "iso": [
+     "620"
+    ],
+    "level": "documented",
+    "src": [
+     0,
+     1
+    ]
+   },
+   {
+    "label": "Brazil, through Portuguese settlement",
+    "iso": [
+     "076"
+    ],
+    "level": "likely",
+    "src": [
+     1
+    ]
+   },
+   {
+    "label": "Spain, including Catalonia",
+    "iso": [
+     "724"
+    ],
+    "level": "likely",
+    "src": [
+     0
+    ]
+   },
+   {
+    "label": "Southern France",
+    "deps": [
+     "11",
+     "30",
+     "31",
+     "34",
+     "66"
+    ],
+    "iso": [
+     "250"
+    ],
+    "level": "likely",
+    "src": [
+     0
+    ]
+   },
+   {
+    "label": "England",
+    "iso": [
+     "826"
+    ],
+    "level": "uncertain",
+    "src": [
+     0
+    ]
+   }
+  ],
+  "note": "In the middle of a French name, Marques may be a second given name, an older family name, or a misspelling of Marc or Marquis. Check it against the original record.",
+  "sources": [
+   {
+    "t": "Geneanet: Marques",
+    "u": "https://en.geneanet.org/surnames/MARQUES"
+   },
+   {
+    "t": "Wikipedia: Marques (surname)",
+    "u": "https://en.wikipedia.org/wiki/Marques_(surname)"
+   }
+  ]
+ },
+ "pirot": {
+  "meaning": [
+   {
+    "text": "Filae takes it from an old French word, pirot or pirou, for a gosling (a young goose).",
+    "level": "uncertain",
+    "src": [
+     0
+    ]
+   },
+   {
+    "text": "It may instead be a pet form of Pierre (Peter), as Geneanet says of the close variant Piret, found in eastern France, northern France and Belgium.",
+    "level": "uncertain",
+    "src": [
+     1
+    ]
+   },
+   {
+    "text": "SurnameDB suggests a nickname for a dancer or acrobat, linked to “pirouette.”",
+    "level": "uncertain",
+    "src": [
+     2
+    ]
+   }
+  ],
+  "places": [
+   {
+    "label": "Ille-et-Vilaine (Brittany)",
+    "deps": [
+     "35"
+    ],
+    "iso": [
+     "250"
+    ],
+    "level": "likely",
+    "src": [
+     0
+    ]
+   },
+   {
+    "label": "Indre and Cher (central France)",
+    "deps": [
+     "36",
+     "18"
+    ],
+    "iso": [
+     "250"
+    ],
+    "level": "likely",
+    "src": [
+     0
+    ]
+   },
+   {
+    "label": "Belgium: Pirot families appear in family trees before 1800",
+    "iso": [
+     "056"
+    ],
+    "level": "likely",
+    "src": [
+     3
+    ]
+   }
+  ],
+  "counts": {
+   "35": 486,
+   "36": 267,
+   "18": 136,
+   "75": 90,
+   "08": 71
+  },
+  "countLabel": "Pirot births, top five departments (Filae)",
+  "countSrc": 0,
+  "note": "Pirot is also a town in Serbia. No source found here links the French family name to it. Birth counts show where families lived in recent records, not where the name began.",
+  "sources": [
+   {
+    "t": "Filae: Pirot",
+    "u": "https://www.filae.com/nom-de-famille/PIROT.html"
+   },
+   {
+    "t": "Geneanet: Piret",
+    "u": "https://www.geneanet.org/nom-de-famille/PIRET"
+   },
+   {
+    "t": "SurnameDB: Pirot",
+    "u": "https://www.surnamedb.com/Surname/Pirot"
+   },
+   {
+    "t": "Geneanet: a Belgian Pirot family tree",
+    "u": "https://gw.geneanet.org/jpirot3"
+   }
+  ]
+ }
+}

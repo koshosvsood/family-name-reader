@@ -1,0 +1,52 @@
+FAMILY NAME READER 2.0 (formerly French Name Reader)
+Free for personal, non-commercial family research. Needs 64-bit Windows 10 or 11.
+
+START
+1. Unzip the whole folder first. Don't run the program from inside the zip.
+2. Double-click "Family Name Reader.exe".
+3. Windows may say "Windows protected your PC" because the program isn't signed.
+   If you downloaded it from the project page, click "More info", then "Run anyway".
+
+USE
+1. Add a photo or scan of a card, a file with several cards, or type the names.
+   Files it opens: PDF, Word (.docx), JPG, PNG, HEIC, TIFF, GIF, WebP, AVIF and BMP.
+   For a Google Doc, paste its link. It must be shared with "Anyone with the link."
+   For a private one, use File > Download > Microsoft Word and add that file.
+2. The program picks a language for each name from its spelling, birthplace, parents and
+   history. If it is wrong, change it in the list under the name. The program remembers.
+3. Click a name to hear it. When a family moved, both ways of saying it are shown.
+   "Estimate" means the sound was worked out from the spelling, not from a reference list.
+4. Languages: English (American and British), French, German, Dutch, Spanish (Spain and
+   Latin America), Italian, Portuguese (Portugal and Brazil), Polish, Czech, Hungarian,
+   Welsh, Swedish, Norwegian, Danish, Icelandic, Finnish and Russian.
+5. The history, map, sources and record searches are further down each card's page.
+6. Print page: add cards, then print at actual size (100%), three to a letter page.
+   "Group by family" puts children of the same parents together, oldest first.
+   Zoom with + and -, the list, or Ctrl and the mouse wheel. 100% is the printed size.
+
+CARD LOG
+Every card you load is saved as text in the card log, with no picture. It holds every field
+on the card, including ID numbers. Search it, or save it as a spreadsheet.
+Loading the same card picture again shows "Possible duplicate."
+
+UPDATES
+Settings > Updates checks for new versions. Choose Stable or Beta. An update replaces only the
+program. Your card log, saved cards and settings stay.
+
+PROBLEMS AND IDEAS
+Use "Report a problem" at the top. You see the report before it is sent.
+
+MOVE OR SHARE
+Send people to https://github.com/koshosvsood/family-name-reader to get their own copy.
+If you copy this folder instead, first remove "Data" and "Saved cards" from the copy.
+They hold your cards, ID numbers, settings and the names you looked up.
+
+ONLINE USE
+Reading cards, phonetics, voices, the language guess and the map work with no internet.
+Real recordings and name history send each name to Wikimedia sites (Wikipedia, Wiktionary,
+Wikidata). Towns, and French family names, also go to the French government's town list.
+A Google Doc link is opened from Google. The update check contacts GitHub. Photos stay on
+this PC unless you click "Read online" and confirm.
+
+REMOVE
+Delete the folder. Nothing is installed.

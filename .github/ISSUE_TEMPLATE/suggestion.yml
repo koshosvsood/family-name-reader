@@ -1,0 +1,26 @@
+name: Suggest an improvement
+description: Something you'd like the program to do
+title: ""
+labels: ["enhancement"]
+body:
+  - type: markdown
+    attributes:
+      value: "Anyone can read this report. Please leave out ID numbers, reservation numbers and details about living people, and cover them in any picture you attach."
+  - type: textarea
+    id: what
+    attributes:
+      label: "What would you like the program to do?"
+    validations:
+      required: true
+  - type: textarea
+    id: steps
+    attributes:
+      label: "How would it help?"
+      description: An example is useful.
+  - type: input
+    id: version
+    attributes:
+      label: Program version
+      description: Shown in the program under Settings, Updates.
+    validations:
+      required: true

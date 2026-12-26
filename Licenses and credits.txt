@@ -1,0 +1,62 @@
+Family Name Reader is free for personal, non-commercial use. Its source code is in resources\app
+and at https://github.com/koshosvsood/family-name-reader
+It includes these parts, each under its own license:
+
+PROGRAM PARTS
+Electron                 MIT (LICENSE.electron.txt, LICENSES.chromium.html)
+Tesseract, tesseract.js  Apache 2.0, with its language packs
+ONNX Runtime Web         MIT
+D3, TopoJSON             ISC
+fflate                   MIT
+jsQR                     Apache 2.0
+PDF.js                   Apache 2.0, Mozilla
+heic-decode              ISC
+libheif-js, libheif      LGPL 3.0, https://github.com/catdad-experiments/libheif-js
+                         (inside resources\app\src\lib\decoders.cjs, which you may replace)
+UTIF2                    MIT
+Gentium Book Plus        SIL Open Font License 1.1 (resources\app\assets\Gentium-OFL.txt)
+
+VOICES
+All are Piper voices, unchanged, from https://huggingface.co/rhasspy/piper-voices
+French        siwis        CC BY 4.0, SIWIS French Speech Synthesis Database
+English, US   joe          CC0, Open Home Foundation
+English, UK   cori         CC BY 4.0, Hi-Fi Multi-Speaker English TTS Dataset, NVIDIA
+German        thorsten     CC0, Thorsten Mueller
+Dutch         pim          CC0, Open Home Foundation
+Spanish       davefx       CC0, Open Home Foundation
+Italian       paola        CC0, Open Home Foundation
+Portuguese    tugao        CC0, Open Home Foundation
+Portuguese BR faber        CC0, Open Home Foundation
+Polish        gosia        CC0, Open Home Foundation
+Czech         jirka        CC0, Open Home Foundation
+Hungarian     anna         CC0, Open Home Foundation
+Welsh         bu_tts       CC BY, Bangor University Language Technologies Unit
+Swedish       nst          CC0, National Library of Norway; trained by KBLab
+Norwegian     talesyntese  CC0, National Library of Norway
+Danish        talesyntese  CC0, National Library of Norway
+Icelandic     talromur     CC BY 4.0, Talromur, http://hdl.handle.net/20.500.12537/104
+Finnish       harri        CC0, Finnish Single Speaker Speech Dataset
+Russian       denis        CC0, Open Home Foundation
+The Danish voice was built on the Lessac voice, whose data is for non-commercial research use.
+
+PRONUNCIATIONS (resources\app\data\sounds)
+Lists and models learned from these, and shared under CC BY-SA:
+WikiPron                 Pronunciations from Wiktionary, CC BY-SA
+CMU Pronouncing Dictionary   BSD-style license, Carnegie Mellon University
+NST lexicon for Danish   CC0, National Library of Norway; IPA by TigreGotico
+ipa-dict                 MIT; Swedish and Norwegian
+Name lists for guessing languages: Faker (MIT), GeoNames (CC BY 4.0), WikiPron
+
+MAPS AND PLACES
+Department borders       France GeoJSON by Gregoire David, https://github.com/gregoiredavid/france-geojson
+Country and province     Natural Earth, public domain
+United States counties   U.S. Census Bureau, through us-atlas (ISC)
+Towns and cities         GeoNames, CC BY 4.0, https://www.geonames.org, through all-the-cities (MIT)
+                         Populations are approximate and some years old
+
+LOOKED UP ONLINE
+Recordings               Wikimedia Commons; speaker and license are shown beside each one
+Dictionary text          Wiktionary, CC BY-SA
+Name articles            Wikipedia, CC BY-SA
+People and birthplaces   Wikidata, CC0
+Birth counts             INSEE, if you add them in Settings

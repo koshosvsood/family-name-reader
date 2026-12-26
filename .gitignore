@@ -1,0 +1,8 @@
+node_modules/
+dist/
+.cache/
+Data/
+Saved cards/
+*.onnx
+.DS_Store
+Thumbs.db

@@ -1,0 +1,24 @@
+// Checks this program's GitHub releases and installs an update beside the person's own data, which is never touched.
+const fs = require('node:fs'), fsp = fs.promises, path = require('node:path'), crypto = require('node:crypto');
+const parse = v => { const m = String(v).match(/^v?(\d+)\.(\d+)\.(\d+)(?:-beta\.(\d+))?$/); return m && [+m[1], +m[2], +m[3], m[4] == null ? Infinity : +m[4]]; }, newer = (a, b) => { a = parse(a); b = parse(b); if (!a || !b) return false; for (let i = 0; i < 4; i++) if (a[i] !== b[i]) return a[i] > b[i]; return false; };
+module.exports = ({ app, root, home, data, repo, ua, settings }) => {
+  const get = async (u, kind) => { let r; try { r = await fetch(u, { headers: { 'User-Agent': ua, Accept: kind === 'json' ? 'application/vnd.github+json' : 'application/octet-stream' }, signal: AbortSignal.timeout(kind === 'json' ? 20000 : 900000) }); } catch { throw new Error('offline'); } if (r.status === 404) return null; if (r.status === 403 || r.status === 429) throw new Error('busy'); if (!r.ok) throw new Error('HTTP ' + r.status); return kind === 'json' ? r.json() : Buffer.from(await r.arrayBuffer()); };
+  let found = null;
+  return {
+    async check() { const beta = settings().channel === 'beta', list = await get(`https://api.github.com/repos/${repo}/releases?per_page=30`, 'json') || [], ok = list.filter(r => !r.draft && parse(r.tag_name) && (beta || !r.prerelease && !/-beta/.test(r.tag_name)) && r.assets.some(a => a.name === 'update.zip') && r.assets.some(a => a.name === 'update.json')).sort((a, b) => newer(a.tag_name, b.tag_name) ? -1 : 1)[0]; found = ok && newer(ok.tag_name, app.getVersion()) ? ok : null;
+      return { version: app.getVersion(), update: found && { tag: found.tag_name, beta: found.prerelease, notes: String(found.body || '').slice(0, 4000), url: found.html_url, size: found.assets.find(a => a.name === 'update.zip').size } }; },
+    async install(tag) {
+      if (!found || found.tag_name !== tag) throw new Error('Check for updates again first.'); const at = n => found.assets.find(a => a.name === n).browser_download_url, want = `https://github.com/${repo}/releases/download/`; if (![at('update.zip'), at('update.json')].every(u => u.startsWith(want))) throw new Error('The update came from an unexpected place, so it was not installed.');
+      const info = JSON.parse(await get(at('update.json'))), zip = await get(at('update.zip')); if (crypto.createHash('sha256').update(zip).digest('hex') !== info.sha256) throw new Error('The download was damaged, so nothing was changed. Try again.');
+      if (info.shell && info.shell !== process.versions.electron) throw new Error('This update needs the full download. Use “See what’s new” to get it.');
+      const { unzipSync } = require('fflate'), files = unzipSync(new Uint8Array(zip)), base = path.resolve(root), names = Object.keys(files).filter(n => !n.endsWith('/')); for (const n of names) if (!/^(src|data|assets|models|node_modules)\//.test(n) && !['package.json', 'support.json'].includes(n) || !path.resolve(base, n).startsWith(base + path.sep)) throw new Error('The update has an unexpected file, so nothing was changed.');
+      // voices are listed by checksum and fetched only when they changed
+      const big = []; for (const v of info.voices || []) { if (!/^[\w.-]+$/.test(v.name)) throw new Error('The update has an unexpected file, so nothing was changed.'); const f = path.join(base, 'models', v.name); let have = ''; try { have = crypto.createHash('sha256').update(await fsp.readFile(f)).digest('hex'); } catch { } if (have === v.sha256) continue; const u = String(v.url || ''); if (!u.startsWith(want) && !u.startsWith('https://huggingface.co/rhasspy/piper-voices/resolve/')) throw new Error('A voice came from an unexpected place, so nothing was changed.'); const b = await get(u); if (!b || crypto.createHash('sha256').update(b).digest('hex') !== v.sha256) throw new Error(`The voice ${v.name} did not download correctly, so nothing was changed.`); big.push([f, b]); }
+      // keep the current program files so a bad update can be undone
+      const keep = path.join(data, 'previous version'); await fsp.rm(keep, { recursive: true, force: true }); for (const n of ['src', 'package.json']) await fsp.cp(path.join(base, n), path.join(keep, n), { recursive: true });
+      try { for (const [f, b] of big) await fsp.writeFile(f, b); for (const n of names) { const f = path.join(base, n); await fsp.mkdir(path.dirname(f), { recursive: true }); await fsp.writeFile(f, files[n]); } } catch (e) { for (const n of ['src', 'package.json']) await fsp.cp(path.join(keep, n), path.join(base, n), { recursive: true, force: true }); throw new Error('The update could not be written, so the current version was put back. ' + e.message); }
+      return { done: true, tag };
+    }
+  };
+};
+module.exports.newer = newer;

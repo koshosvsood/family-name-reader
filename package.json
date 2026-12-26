@@ -1,0 +1,21 @@
+{
+ "name": "family-name-reader",
+ "version": "2.0.0-beta.1",
+ "description": "Reads and pronounces names on family-history cards",
+ "main": "src/main.cjs",
+ "keywords": [],
+ "author": "",
+ "license": "SEE LICENSE IN LICENSE.md",
+ "dependencies": {
+  "fflate": "^0.8.4",
+  "onnxruntime-web": "^1.31.1",
+  "tesseract.js": "^7.0.0"
+ },
+ "productName": "Family Name Reader",
+ "repository": "github:koshosvsood/family-name-reader",
+ "private": true,
+ "devDependencies": {
+  "pe-library": "^1.0.1",
+  "resedit": "^2.0.3"
+ }
+}

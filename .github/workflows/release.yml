@@ -1,0 +1,27 @@
+# Pushing a tag such as v2.0.0 publishes a stable release. v2.1.0-beta.1 publishes a beta.
+name: Release
+on:
+  push:
+    tags: ['v*']
+permissions:
+  contents: write
+jobs:
+  build:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+      - name: Check that the tag matches the version
+        run: test "v$(node -p "require('./package.json').version")" = "$GITHUB_REF_NAME"
+      - run: npm ci --ignore-scripts
+      - run: node tools/build.mjs
+      - name: Publish
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes="notes/$GITHUB_REF_NAME.md"; [ -f "$notes" ] || { echo "Write $notes first"; exit 1; }
+          case "$GITHUB_REF_NAME" in *-beta*) kind="--prerelease" ;; *) kind="--latest" ;; esac
+          gh release create "$GITHUB_REF_NAME" dist/*.zip dist/update.json --title "Family Name Reader ${GITHUB_REF_NAME#v}" --notes-file "$notes" $kind
